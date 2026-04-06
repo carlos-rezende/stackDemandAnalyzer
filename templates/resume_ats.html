@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ full_name }} - ATS Resume</title>
+  <style>
+    @page { size: A4; margin: 1.4cm; }
+    body {
+      font-family: Helvetica, Arial, sans-serif;
+      color: #111;
+      font-size: 11pt;
+      line-height: 1.35;
+    }
+    h1 {
+      font-size: 20pt;
+      margin: 0 0 2px 0;
+    }
+    .meta {
+      font-size: 10pt;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    h2 {
+      font-size: 12pt;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid #222;
+      margin: 12px 0 6px 0;
+      padding-bottom: 2px;
+    }
+    ul {
+      margin: 0 0 8px 16px;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 3px;
+    }
+  </style>
+</head>
+<body>
+  <h1>{{ full_name }}</h1>
+  <div class="meta">
+    {{ headline }}{% if email %} | {{ email }}{% endif %}{% if location %} | {{ location }}{% endif %}
+  </div>
+
+  <h2>Summary</h2>
+  <ul>
+    {% for item in summary_points %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Skills</h2>
+  <ul>
+    {% for item in skills_points %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Experience</h2>
+  <ul>
+    {% for item in experience_points %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Projects</h2>
+  <ul>
+    {% for item in project_points %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+
+  {% if job_targeting_points %}
+  <h2>Job Targeting</h2>
+  <ul>
+    {% for item in job_targeting_points %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <h2>Recommendations</h2>
+  <ul>
+    {% for item in recommendation_points %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

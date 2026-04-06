@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ full_name }} — Resume</title>
+  <style>
+    @page { size: A4; margin: 1.5cm; }
+    body {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 11pt;
+      color: #222;
+      line-height: 1.35;
+    }
+    h1 { font-size: 20pt; margin: 0 0 4px 0; }
+    h2 {
+      font-size: 12pt;
+      text-transform: uppercase;
+      border-bottom: 1px solid #333;
+      margin: 14px 0 8px 0;
+      padding-bottom: 2px;
+    }
+    .meta { font-size: 10pt; color: #444; margin-bottom: 10px; }
+    .summary ul { margin: 6px 0 0 18px; padding: 0; }
+    .skills-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .skills-table td { vertical-align: top; padding: 4px 8px 4px 0; }
+    .label { font-weight: bold; width: 28%; }
+    .section { margin-bottom: 10px; }
+    .exp-title { font-weight: bold; margin-bottom: 4px; }
+    .exp-body { white-space: pre-wrap; font-size: 10pt; }
+    .score { font-size: 9pt; color: #555; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>{{ full_name }}</h1>
+  <div class="meta">
+    {% if headline %}{{ headline }}{% endif %}
+    {% if email %} &middot; {{ email }}{% endif %}
+    {% if location %} &middot; {{ location }}{% endif %}
+  </div>
+
+  <h2>Professional Summary</h2>
+  <div class="summary section">
+    <ul>
+      {% for p in summary_points %}
+      <li>{{ p }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <h2>Technical Skills</h2>
+  <table class="skills-table">
+    <tr>
+      <td class="label">Strong market match</td>
+      <td>{{ skills_section.strong_match | join(", ") if skills_section.strong_match else "—" }}</td>
+    </tr>
+    {% if skills_section.also_mentioned %}
+    <tr>
+      <td class="label">Additional keywords</td>
+      <td>{{ skills_section.also_mentioned }}</td>
+    </tr>
+    {% endif %}
+  </table>
+
+  <h2>Experience &amp; Background</h2>
+  {% for sec in experience_sections %}
+  <div class="section">
+    <div class="exp-title">{{ sec.title }}</div>
+    <div class="exp-body">{{ sec.body }}</div>
+  </div>
+  {% endfor %}
+
+  <div class="score">
+    Market stack alignment (dataset): {{ "%.1f"|format(analysis_score) }}% —
+    matching: {{ matching_skills | join(", ") if matching_skills else "—" }}.
+  </div>
+</body>
+</html>
